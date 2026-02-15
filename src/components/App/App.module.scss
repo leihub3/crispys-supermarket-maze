@@ -1,0 +1,386 @@
+.app {
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport for mobile browsers */
+  background: linear-gradient(180deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', sans-serif;
+  overflow-x: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+/* Slim header on mobile */
+@media (max-width: 768px) {
+  .header {
+    padding: 0.25rem 0.5rem;
+    gap: 0.5rem;
+  }
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1rem, 4vw, 1.6rem);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 0.85rem;
+  }
+}
+
+.gamepadBadge {
+  position: absolute;
+  left: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  animation: gpPulse 2s ease-in-out infinite;
+  cursor: help;
+}
+
+@keyframes gpPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.menuBtn,
+.muteBtn {
+  position: absolute;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #f57c00;
+  background: #fff;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+
+  &:hover {
+    background: #fff3e0;
+  }
+}
+
+.menuBtn {
+  left: 0.5rem;
+}
+
+.muteBtn {
+  right: 0.5rem;
+  font-size: 1.1rem;
+  padding: 0.2rem 0.5rem;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .main {
+    gap: 0.25rem;
+    padding: 0.25rem;
+  }
+}
+
+/* On wider screens put sidebar next to the board */
+@media (min-width: 700px) {
+  .main {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1rem;
+  }
+}
+
+.sidebar {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 240px;
+}
+
+/* On mobile, sidebar collapses to a compact horizontal strip */
+@media (max-width: 699px) {
+  .sidebar {
+    max-width: 100%;
+  }
+}
+
+.gameArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dpadWrapper {
+  /* On desktop the joystick is hidden via its own CSS, so this wrapper is invisible.
+     On mobile the joystick is position:fixed so this just provides bottom spacing. */
+}
+
+/* Reserve space at the bottom on mobile so the fixed joystick doesn't cover the grid */
+@media (max-width: 768px) {
+  .dpadWrapper {
+    height: 140px; /* matches joystick height */
+    flex-shrink: 0;
+  }
+}
+
+.menuActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem 0;
+}
+
+/* Hamburger: visible only on mobile */
+.hamburgerBtn {
+  display: none;
+  padding: 0.5rem 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #f57c00;
+  background: #fff;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+
+  &:hover {
+    background: #fff3e0;
+  }
+}
+
+/* Full row: hidden on mobile, shown on desktop */
+.menuActionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .hamburgerBtn {
+    display: block;
+  }
+
+  .menuActionsRow {
+    display: none;
+  }
+}
+
+/* Hamburger drawer overlay (mobile) */
+.hamburgerOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: flex-end;
+  animation: drawerFadeIn 0.2s ease-out;
+}
+
+@keyframes drawerFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.hamburgerDrawer {
+  width: min(280px, 85vw);
+  background: #fff;
+  border-radius: 12px 0 0 12px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.2);
+  animation: drawerSlideIn 0.25s ease-out;
+}
+
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawerClose {
+  align-self: flex-end;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #757575;
+  background: #eee;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.drawerItem {
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: #fff8e1;
+    border-color: #ffb74d;
+  }
+}
+
+.albumBtn,
+.endlessBtn {
+  padding: 0.5rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4e342e;
+  background: linear-gradient(135deg, #fff9c4, #fff176);
+  border: 2px solid #fbc02d;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(251, 192, 45, 0.3);
+  }
+}
+
+.endlessBtn {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border-color: #42a5f5;
+  color: #1565c0;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(66, 165, 245, 0.3);
+  }
+}
+
+.dailyBtn {
+  background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+  border-color: #66bb6a;
+  color: #2e7d32;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(102, 187, 106, 0.3);
+  }
+}
+
+.mpBtn {
+  padding: 0.5rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #4a148c;
+  background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+  border: 2px solid #ab47bc;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(171, 71, 188, 0.3);
+  }
+}
+
+/* ---- Multiplayer mode picker overlay ---- */
+.mpOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.mpCard {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 350px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+
+  h3 {
+    margin: 0 0 1rem;
+    font-size: 1.3rem;
+    color: #4e342e;
+  }
+}
+
+.mpOption {
+  display: block;
+  width: 100%;
+  padding: 0.7rem;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  background: #fafafa;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:hover {
+    background: #f3e5f5;
+    border-color: #ab47bc;
+  }
+}
+
+.mpActive {
+  border-color: #ab47bc;
+  background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+  box-shadow: 0 2px 8px rgba(171, 71, 188, 0.3);
+}
+
+.mpClose {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #757575;
+  background: #eee;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background: #e0e0e0;
+  }
+}
+
+/* ---- Dual joystick for multiplayer ---- */
+.dpadDual {
+  /* On mobile the joysticks are individually fixed; this is just a spacer */
+}
+
+@media (max-width: 768px) {
+  .dpadDual {
+    height: 140px;
+    flex-shrink: 0;
+  }
+}

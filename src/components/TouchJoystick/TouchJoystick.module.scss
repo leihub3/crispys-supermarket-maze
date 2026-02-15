@@ -1,0 +1,136 @@
+/* ---- Virtual Joystick — only visible on mobile, fixed at bottom ---- */
+
+.joystick {
+  display: none; /* hidden on desktop */
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none; /* critical: prevent browser scroll/zoom on drag */
+}
+
+/* Show only on mobile — fixed at bottom center */
+@media (max-width: 768px) {
+  .joystick {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    justify-content: center;
+    padding: 0.5rem 0 1rem;
+    /* Semi-transparent gradient so grid content beneath is still visible */
+    background: linear-gradient(
+      to top,
+      rgba(232, 245, 233, 0.92) 0%,
+      rgba(232, 245, 233, 0.7) 60%,
+      rgba(232, 245, 233, 0) 100%
+    );
+    pointer-events: none; /* let taps pass through the gradient area */
+  }
+}
+
+/* ---- The circular base (arcade well) ---- */
+.base {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #4a4a4a 0%, #2a2a2a 60%, #1a1a1a 100%);
+  border: 3px solid #555;
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.35),
+    0 0 0 4px rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto; /* re-enable touch on the actual joystick */
+}
+
+/* ---- Direction arrows (subtle indicators) ---- */
+.arrow {
+  position: absolute;
+  font-size: 0.6rem;
+  color: rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.arrowUp { top: 8px; left: 50%; transform: translateX(-50%); }
+.arrowDown { bottom: 8px; left: 50%; transform: translateX(-50%); }
+.arrowLeft { left: 8px; top: 50%; transform: translateY(-50%); }
+.arrowRight { right: 8px; top: 50%; transform: translateY(-50%); }
+
+/* ---- The draggable knob ---- */
+.knob {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff7043 0%, #e64a19 50%, #bf360c 100%);
+  border: 2px solid #ff8a65;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    0 0 12px rgba(255, 112, 67, 0.3);
+  cursor: grab;
+  will-change: transform;
+  transition: none;
+
+  &:active {
+    cursor: grabbing;
+    box-shadow:
+      0 1px 4px rgba(0, 0, 0, 0.5),
+      inset 0 2px 4px rgba(255, 255, 255, 0.3),
+      0 0 20px rgba(255, 112, 67, 0.5);
+  }
+}
+
+/* ---- Multiplayer: dual joysticks ---- */
+/* In multiplayer, each joystick is fixed independently at bottom-left / bottom-right */
+@media (max-width: 768px) {
+  .joystick--left {
+    left: 0;
+    right: auto;
+    justify-content: flex-start;
+    padding-left: 1rem;
+  }
+
+  .joystick--right {
+    left: auto;
+    right: 0;
+    justify-content: flex-end;
+    padding-right: 1rem;
+  }
+}
+
+.joystick--left .knob {
+  background: radial-gradient(circle at 35% 30%, #42a5f5 0%, #1e88e5 50%, #1565c0 100%);
+  border-color: #64b5f6;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    0 0 12px rgba(66, 165, 245, 0.3);
+}
+
+.joystick--right .knob {
+  background: radial-gradient(circle at 35% 30%, #ef5350 0%, #e53935 50%, #c62828 100%);
+  border-color: #ef9a9a;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    0 0 12px rgba(239, 83, 80, 0.3);
+}
+
+/* ---- Slightly larger on tablets ---- */
+@media (min-width: 500px) and (max-width: 768px) {
+  .base {
+    width: 135px;
+    height: 135px;
+  }
+
+  .knob {
+    width: 56px;
+    height: 56px;
+  }
+}

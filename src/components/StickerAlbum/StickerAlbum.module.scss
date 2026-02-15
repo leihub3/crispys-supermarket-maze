@@ -1,0 +1,192 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1rem;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem 2rem 2rem;
+  max-width: 540px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', sans-serif;
+}
+
+.title {
+  font-size: 1.5rem;
+  color: #4e342e;
+  margin: 0 0 0.75rem;
+}
+
+/* ── Progress bar ── */
+.progressBar {
+  width: 100%;
+  height: 12px;
+  background: #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 0.3rem;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #fbc02d, #ff9800);
+  border-radius: 6px;
+  transition: width 0.4s ease;
+}
+
+.progressText {
+  font-size: 0.85rem;
+  color: #888;
+  margin: 0 0 1rem;
+}
+
+/* ── How-to section ── */
+.howTo {
+  background: #fffde7;
+  border: 2px solid #fff176;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.25rem;
+  text-align: left;
+}
+
+.howToTitle {
+  font-size: 0.95rem;
+  color: #f57f17;
+  margin: 0 0 0.5rem;
+}
+
+.howToList {
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.6;
+
+  li {
+    margin-bottom: 0.2rem;
+  }
+
+  strong {
+    color: #4e342e;
+  }
+}
+
+.howToNote {
+  font-size: 0.75rem;
+  color: #999;
+  margin: 0;
+  font-style: italic;
+}
+
+/* ── World groups ── */
+.worldGroup {
+  margin-bottom: 1rem;
+}
+
+.worldTitle {
+  font-size: 1rem;
+  color: #6d4c41;
+  margin: 0 0 0.5rem;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 0.25rem;
+}
+
+/* ── Sticker grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 0.5rem 0.5rem;
+  border-radius: 12px;
+  transition: transform 0.15s ease;
+  position: relative;
+}
+
+.stickerFound {
+  background: linear-gradient(135deg, #fff9c4, #fff176);
+  border: 2px solid #fbc02d;
+  cursor: default;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.stickerMissing {
+  background: #f5f5f5;
+  border: 2px dashed #ccc;
+  opacity: 0.7;
+  cursor: help;
+}
+
+.emoji {
+  font-size: 2rem;
+}
+
+.name {
+  font-size: 0.65rem;
+  color: #555;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.check {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 0.7rem;
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+/* ── Complete message ── */
+.completeMsg {
+  font-size: 1rem;
+  color: #ff6f00;
+  font-weight: 700;
+  margin: 0.5rem 0 1rem;
+  animation: celebratePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes celebratePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* ── Close button ── */
+.closeBtn {
+  padding: 0.5rem 2rem;
+  border: none;
+  border-radius: 8px;
+  background: #ff9800;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #e65100;
+  }
+}

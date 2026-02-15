@@ -1,0 +1,91 @@
+.endless {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe Print', sans-serif;
+  color: #fff;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.backBtn,
+.muteBtn {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.waveLabel {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.best {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+@media (min-width: 700px) {
+  .main {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 1rem;
+  }
+}
+
+.sidebar {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 240px;
+}
+
+@media (max-width: 699px) {
+  .sidebar {
+    max-width: 100%;
+  }
+}
+
+.gameArea {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dpadWrapper {
+  /* On mobile the joystick is position:fixed, this provides bottom spacing */
+}
+
+@media (max-width: 768px) {
+  .dpadWrapper {
+    height: 140px;
+    flex-shrink: 0;
+  }
+}

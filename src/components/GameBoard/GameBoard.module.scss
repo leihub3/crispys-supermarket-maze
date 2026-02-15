@@ -1,0 +1,139 @@
+.board {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem;
+  outline: none;
+
+  &:focus-visible {
+    outline: 3px solid #2196f3;
+    outline-offset: 4px;
+  }
+}
+
+/* Seamless grid — no gaps between tiles. Borders overlap via negative margin. */
+.grid {
+  display: flex;
+  flex-direction: column;
+  background: #90caf9;
+  padding: 6px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+}
+
+/* Collapse borders: each cell pulls 1px left/top so borders overlap */
+.cell {
+  flex: 0 0 auto;
+  margin-top: -1px;
+  margin-left: -1px;
+
+  &:first-child {
+    margin-left: 0;
+  }
+}
+
+.row:first-child .cell {
+  margin-top: 0;
+}
+
+/* ---- World Themes ---- */
+.theme--snack .grid {
+  background: #ffcc80;
+}
+
+.theme--frozen .grid {
+  background: #81d4fa;
+}
+
+/* Frozen theme: walls become ice-blue, paths become frosty white */
+.theme--frozen :global(.tile--W) {
+  background: linear-gradient(135deg, #b3e5fc 0%, #81d4fa 100%) !important;
+  border-color: rgba(2, 136, 209, 0.3) !important;
+}
+
+.theme--frozen :global(.tile--P) {
+  background: #e1f5fe !important;
+}
+
+.theme--frozen :global(.tile--S),
+.theme--frozen :global(.tile--S1),
+.theme--frozen :global(.tile--S2),
+.theme--frozen :global(.tile--S3),
+.theme--frozen :global(.tile--S4),
+.theme--frozen :global(.tile--S5) {
+  background: #e0f7fa !important;
+}
+
+.theme--frozen :global(.tile--B) {
+  background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%) !important;
+}
+
+.theme--frozen :global(.tile--C) {
+  background: linear-gradient(135deg, #b39ddb 0%, #7e57c2 100%) !important;
+}
+
+/* ---- Produce Theme (green/earthy) ---- */
+.theme--produce .grid {
+  background: #a5d6a7;
+}
+
+.theme--produce :global(.tile--W) {
+  background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%) !important;
+  border-color: rgba(56, 142, 60, 0.3) !important;
+}
+
+.theme--produce :global(.tile--P) {
+  background: #f1f8e9 !important;
+}
+
+.theme--produce :global(.tile--S),
+.theme--produce :global(.tile--S1),
+.theme--produce :global(.tile--S2),
+.theme--produce :global(.tile--S3),
+.theme--produce :global(.tile--S4),
+.theme--produce :global(.tile--S5) {
+  background: #dcedc8 !important;
+}
+
+.theme--produce :global(.tile--B) {
+  background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%) !important;
+}
+
+.theme--produce :global(.tile--C) {
+  background: linear-gradient(135deg, #ce93d8 0%, #ab47bc 100%) !important;
+}
+
+/* ---- Deli Theme (warm red/brown) ---- */
+.theme--deli .grid {
+  background: #ef9a9a;
+}
+
+.theme--deli :global(.tile--W) {
+  background: linear-gradient(135deg, #d7ccc8 0%, #a1887f 100%) !important;
+  border-color: rgba(141, 110, 99, 0.3) !important;
+}
+
+.theme--deli :global(.tile--P) {
+  background: #fbe9e7 !important;
+}
+
+.theme--deli :global(.tile--S),
+.theme--deli :global(.tile--S1),
+.theme--deli :global(.tile--S2),
+.theme--deli :global(.tile--S3),
+.theme--deli :global(.tile--S4),
+.theme--deli :global(.tile--S5) {
+  background: #ffccbc !important;
+}
+
+.theme--deli :global(.tile--B) {
+  background: linear-gradient(135deg, #ffab91 0%, #ff8a65 100%) !important;
+}
+
+.theme--deli :global(.tile--C) {
+  background: linear-gradient(135deg, #ce93d8 0%, #ab47bc 100%) !important;
+}
